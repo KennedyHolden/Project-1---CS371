@@ -1,4 +1,4 @@
-Date: 11/1/2026
+Date: 11/30/2026
 
 Contact Info
 ============
@@ -7,6 +7,7 @@ Group Members & Email Addresses:
 
     Holden Kennedy, holdenleekennedy06@gmail.com
     Person 2, person2@uky.edu
+    Omar Ellala, Otel223@uky.edu
 
 Versioning
 ==========
