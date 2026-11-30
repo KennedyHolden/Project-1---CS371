@@ -33,7 +33,7 @@ BonusSync:int = 5 # HK: A value that is added to sync to help for changing who i
 # to suit your needs.
 
 
-# Author: Partially given with Assignemnt, Edited by: Holden, Omar, Chen
+# Author: Partially given with Assignemnt, Edited by: Holden Kennedy, Omar Ellala, Chenxiang Jiang
 # Purpose: This is the main game loop that contains message sending and recieving, parsing of messages, updating the clinets game
 #   with messages from the server, winning and loosing, ball logic, player input handling, rematch logic, and syncing the games.
 # Pre: This expects the server and client to be connected and that it has another player to server as the opponent. It also expects 
@@ -93,7 +93,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     disconnect_event = threading.Event()
 
     
-    # Author: Chen
+    # Author: Chenxiang Jiang
     # Purpose: Converts queued messages into JSON and sends them to the server over TCP.
     # Pre: This expects a client and server connection to be established. It also expects to be called to send client information
     #   such as positions etc. It expects all data sent to the server to be packaged in a json in order seperated by new lines. 
@@ -127,7 +127,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     incoming_messages = queue.Queue()
 
    
-    # Author: Chen
+    # Author: Chenxiang Jiang
     # Purpose: Receives TCP data and reconstructs complete JSON messages using newline delimiters.
     # Pre: This expects a client and server connection to be established. It also expects to be called to recieve server information
     #   such as inputs etc. It expects all data sent from the server to be packaged in a certain order seperated by new lines. 
@@ -402,7 +402,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 # which client is which
 
 
-# Author: Partially Filled when given, Edited by: Holden
+# Author: Partially Filled when given, Edited by: Holden Kennedy
 # Purpose: To establish a connection with the host running pongServer.py. It recieves information regarding 
 #   the player's paddle, screen size, and number of total players. It calls the playGame function. requiring an even number of players.
 # Pre: This expects to be called second after the IP and Port of the server has been decided and given by the player. 
