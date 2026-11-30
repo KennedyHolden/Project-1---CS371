@@ -25,7 +25,7 @@ from assets.code.helperCode import *
 
 
 WinningValue:int = 4 # HK: Replaces the magic value. How many points is needed to win. 
-BonusSync:int = 5 # HK: A value that is added to sync to help for changing who is in charge. 
+BonusSync:int = 50 # HK: A value that is added to sync to help for changing who is in charge. 
 
 
 # This is the main game loop.  For the most part, you will not need to modify this.  The sections
@@ -185,13 +185,13 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
                     playerPaddleObj.moving = "DOWN"
                     #print("Pressed Down") DEBUG
                     #  HK: Uses the network sender funcion by Chen.
-                    send_queue.put_nowait({"action": "DOWN"})
+                    #send_queue.put_nowait({"action": "DOWN"})
 
                 elif event.key == pygame.K_UP:
                     playerPaddleObj.moving = "UP"
                     #print("Pressed Up") DEBUG
                     #  HK: Uses the network sender funcion by Chen.
-                    send_queue.put_nowait({"action": "UP"})
+                    #send_queue.put_nowait({"action": "UP"})
 
                     # HK: Only possible after game is over
                 elif event.key == pygame.K_p and (lScore > WinningValue or rScore > WinningValue):
@@ -220,8 +220,10 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
                     # HK: An if so that the openent cannot change your positoin whith their delay info. 
                     if playerPaddle == "right":
                         leftPaddle.rect.y = latest_state.get("left_y", leftPaddle.rect.y)
+                        leftPaddle.moving = latest_state.get("left_input", leftPaddle.moving)
                     else:
                         rightPaddle.rect.y = latest_state.get("right_y", rightPaddle.rect.y)
+                        rightPaddle.moving = latest_state.get("right_input", rightPaddle.moving)
 
                     # HK: Uses the sync variable to decide who has the "True" Ball position and score.
                     server_sync = latest_state.get("sync", 0)
@@ -269,13 +271,13 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 
         # Update the player paddle and opponent paddle's location on the screen
         for paddle in [playerPaddleObj, opponentPaddleObj]:
-             if playerPaddleObj.moving == "DOWN":
-              if playerPaddleObj.rect.bottom < screenHeight - 10:
-                playerPaddleObj.rect.y += playerPaddleObj.speed
+             if paddle.moving == "DOWN":
+              if paddle.rect.bottom < screenHeight - 10:
+                paddle.rect.y += paddle.speed
 
-             elif playerPaddleObj.moving == "UP":
-              if playerPaddleObj.rect.top > 10:
-                   playerPaddleObj.rect.y -= playerPaddleObj.speed
+             elif paddle.moving == "UP":
+              if paddle.rect.top > 10:
+                   paddle.rect.y -= paddle.speed
 
 
         # If the game is over, display the win message
@@ -451,6 +453,7 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
         print(f"NumPlayers: {NumPlayers}")
         # HK: Will cause the game to be played for each pair of people that join.
         if (NumPlayers%2 == 0):
+            
             playGame(IntScreenWidth, IntScreenHeight, playerPaddle, client)  # HK: User will be either left or right paddle
             app.quit()
             return
