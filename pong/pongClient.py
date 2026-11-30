@@ -24,7 +24,6 @@ import queue
 from assets.code.helperCode import *
 
 
-# PaddleMovement = "" # HK: Global variable for replacing "paddel.moving" DEPRECATED
 WinningValue:int = 2 # HK: Replaces the magic value. How many points is needed to win. 
 BonusSync:int = 5 # HK: A value that is added to sync to help for changing who is in charge. 
 
@@ -419,9 +418,7 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
 
     # Updated to pass the plauer paddle variable. 
     while True:
-        print("Test 1")
         PlayerCountInfo = client.recv(1024).decode()
-        print("Received", PlayerCountInfo)
         NumPlayers:int = int(PlayerCountInfo)
         print(f"NumPlayers: {NumPlayers}")
         if (NumPlayers%2 == 0):
@@ -431,7 +428,6 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
         else:
             errorLabel.config(text=f"Waiting for another player to join...")
             errorLabel.update()
-            print(f"Test 1")
 
 # This displays the opening screen, you don't need to edit this (but may if you like)
 def startScreen():
