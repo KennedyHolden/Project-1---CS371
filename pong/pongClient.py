@@ -33,10 +33,13 @@ BonusSync:int = 5 # HK: A value that is added to sync to help for changing who i
 # to suit your needs.
 
 
-# Author: <Who wrote this method>
-# Purpose: <What should this method do>
-# Pre: <What preconditions does this method expect to be true? Ex. This method expects the program to be in X state before being called>
-# Post: <What postconditions are true after this method is called? Ex. This method\changed global variable X to Y>
+# Author: Partially given with Assignemnt, Edited by: Holden, Omar, Chen
+# Purpose: This is the main game loop that contains message sending and recieving, parsing of messages, updating the clinets game
+#   with messages from the server, winning and loosing, ball logic, player input handling, rematch logic, and syncing the games.
+# Pre: This expects the server and client to be connected and that it has another player to server as the opponent. It also expects 
+#   the screen size to be determined.
+# Post: After this method is finished the game is expected to be complete and to have ended for this client. All global variables
+#   are used/changed in this method. 
 def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.socket) -> None:
     
     # Pygame inits
@@ -89,7 +92,12 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     #OE: Create an event so that the client can handle disconnections properly
     disconnect_event = threading.Event()
 
-    # CJ: Converts queued messages into JSON and sends them to the server over TCP.
+    
+    # Author: Chen
+    # Purpose: Converts queued messages into JSON and sends them to the server over TCP.
+    # Pre: This expects a client and server connection to be established. It also expects to be called to send client information
+    #   such as positions etc. It expects all data sent to the server to be packaged in a json in order seperated by new lines. 
+    # Post: After this finishes it sends out data to the server to use and does not touch any global variables. 
     def network_sender():
         while not disconnect_event.is_set():
             try:
@@ -118,7 +126,12 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     # CJ: Stores received server messages for processing by the game loop.
     incoming_messages = queue.Queue()
 
-    # CJ: Receives TCP data and reconstructs complete JSON messages using newline delimiters.
+   
+    # Author: Chen
+    # Purpose: Receives TCP data and reconstructs complete JSON messages using newline delimiters.
+    # Pre: This expects a client and server connection to be established. It also expects to be called to recieve server information
+    #   such as inputs etc. It expects all data sent from the server to be packaged in a certain order seperated by new lines. 
+    # Post: After this finishes it updates the message variable that is used update all variables that are tied in some way to the server.
     def network_receiver():
         buffer = "" 
 
@@ -389,10 +402,12 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 # which client is which
 
 
-# Author: <Who wrote this method>
-# Purpose: <What should this method do>
-# Pre: <What preconditions does this method expect to be true? Ex. This method expects the program to be in X state before being called>
-# Post: <What postconditions are true after this method is called? Ex. This methodchanged global variable X to Y>
+# Author: Partially Filled when given, Edited by: Holden
+# Purpose: To establish a connection with the host running pongServer.py. It recieves information regarding 
+#   the player's paddle, screen size, and number of total players. It calls the playGame function. requiring an even number of players.
+# Pre: This expects to be called second after the IP and Port of the server has been decided and given by the player. 
+# Post: After this method finishes the number of players connected to the server is atleast 2. Which paddle the player controlls is 
+#   decided and updated, the screen size is established and for it to finish correctly a server connection must be complete.
 def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
     # Purpose:      This method is fired when the join button is clicked
     # Arguments:
@@ -449,10 +464,10 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
 
 # This displays the opening screen, you don't need to edit this (but may if you like)
 
-# Author: <Who wrote this method>
-# Purpose: <What should this method do>
-# Pre: <What preconditions does this method expect to be true? Ex. This method expects the program to be in X state before being called>
-# Post: <What postconditions are true after this method is called? Ex. This method changed global variable X to Y>
+# Author: Given with the assinment.
+# Purpose: To create a pop-up for the player to input the port and IP information to call joinServer
+# Pre: This method expects to be ran first. 
+# Post: After this method is called the IP and Port are used in joinServer and it ends without effecting any global variables.
 def startScreen():
     app = tk.Tk()
     app.title("Server Info")
