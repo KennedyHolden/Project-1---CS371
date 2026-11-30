@@ -98,7 +98,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     # Pre: This expects a client and server connection to be established. It also expects to be called to send client information
     #   such as positions etc. It expects all data sent to the server to be packaged in a json in order seperated by new lines. 
     # Post: After this finishes it sends out data to the server to use and does not touch any global variables. 
-    def network_sender():
+    def network_sender() -> None:
         while not disconnect_event.is_set():
             try:
                 message = send_queue.get(timeout=0.1)
@@ -132,7 +132,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
     # Pre: This expects a client and server connection to be established. It also expects to be called to recieve server information
     #   such as inputs etc. It expects all data sent from the server to be packaged in a certain order seperated by new lines. 
     # Post: After this finishes it updates the message variable that is used update all variables that are tied in some way to the server.
-    def network_receiver():
+    def network_receiver() -> None:
         buffer = "" 
 
         while True:
@@ -468,7 +468,7 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
 # Purpose: To create a pop-up for the player to input the port and IP information to call joinServer
 # Pre: This method expects to be ran first. 
 # Post: After this method is called the IP and Port are used in joinServer and it ends without effecting any global variables.
-def startScreen():
+def startScreen() -> None:
     app = tk.Tk()
     app.title("Server Info")
 
