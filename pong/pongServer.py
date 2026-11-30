@@ -243,7 +243,7 @@ def playGame(player1:socket.socket, player2:socket.socket) -> None:
                     message, buffers[s] = buffers[s].split("\n", 1)
 
                     if message:
-                        print("Received:", message)
+                        #print("Received:", message)
                         
                         # HK: Gets the packet from the client when they press "p"
                         paddle_positions, player_inputs, game_state, RematchRequestVar, RestartGame = UseDataFromClient(message, paddle_positions, player_inputs, game_state, RematchRequestVar)
@@ -267,7 +267,7 @@ def playGame(player1:socket.socket, player2:socket.socket) -> None:
                             except OSError as e:
                                 print("Error sending update:", e)
 
-                        print("SENT PADDLES:", update)
+                        #print("SENT PADDLES:", update)
 
 # Begin main program loop
 handleConnections()
