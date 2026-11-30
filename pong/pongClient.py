@@ -75,7 +75,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 
     sync:int = 0
 
-    # Variable to keep track of Rematch Requests
+    # HK: Variable to keep track of Rematch Requests
     RematchRequestVar:int = 0
 
     # CJ: Queues outgoing messages so networking does not interrupt gameplay
@@ -165,16 +165,16 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
                 if event.key == pygame.K_DOWN:
                     playerPaddleObj.moving = "DOWN"
                     #print("Pressed Down") DEBUG
-                    #   Uses the network sender funcion by Chen.
+                    #  HK: Uses the network sender funcion by Chen.
                     send_queue.put_nowait({"action": "DOWN"})
 
                 elif event.key == pygame.K_UP:
                     playerPaddleObj.moving = "UP"
                     #print("Pressed Up") DEBUG
-                    #   Uses the network sender funcion by Chen.
+                    #  HK: Uses the network sender funcion by Chen.
                     send_queue.put_nowait({"action": "UP"})
 
-                    # Only possible after game is over
+                    # HK: Only possible after game is over
                 elif event.key == pygame.K_p and (lScore > WinningValue or rScore > WinningValue):
                     print("Pressed P - asking for a Rematch") 
                     send_queue.put_nowait({"action": "Rematch", "side": playerPaddle})
@@ -183,11 +183,11 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 
             elif event.type == pygame.KEYUP:
                 playerPaddleObj.moving = ""
-                #   Uses the network sender funcion by Chen.
+                #   HK: Uses the network sender funcion by Chen.
                 #send_queue.put_nowait({"action": ""})
 
 
-        # latest State initalized to None. Error: "cannot access local variable 'latest_state' where it is not associated with a value"
+        # HK: latest State initalized to None. Error: "cannot access local variable 'latest_state' where it is not associated with a value"
         latest_state = None
 
         # CJ: Processes queued server updates without blocking the game loop. 
@@ -224,7 +224,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
                 if "RematchRequestVar" in latest_state:
                     RematchRequestVar = latest_state["RematchRequestVar"]
 
-                # Resets all values back to initial state
+                # HK: Resets all values back to initial state
                 if latest_state.get("restart"):
                     lScore = 0
                     rScore = 0
@@ -266,6 +266,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
             textRect = textSurface.get_rect()
             textRect.center = ((screenWidth/2), screenHeight/2)
             winMessage = screen.blit(textSurface, textRect)
+
 
             # HK: For rematches, copied the style from the win message
 
@@ -398,10 +399,10 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
     # Get the required information from your server (screen width, height & player paddle, "left or "right)
 
     DataInFormat = client.recv(4096).decode() 
-    #Parses the data for the hight, width and player paddle.
+    # HK: Parses the data for the hight, width and player paddle.
     ScreenWidth, ScreenHeight, playerPaddle = DataInFormat.split(",")
 
-    # Got errors on these being strings, converting to int fixes this. 
+    # HK: Got errors on these being strings, converting to int fixes this. 
     IntScreenWidth = int(ScreenWidth) 
     IntScreenHeight = int(ScreenHeight) 
 
@@ -421,8 +422,9 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
         PlayerCountInfo = client.recv(1024).decode()
         NumPlayers:int = int(PlayerCountInfo)
         print(f"NumPlayers: {NumPlayers}")
+        # HK: Will cause the game to be played for each pair of people that join.
         if (NumPlayers%2 == 0):
-            playGame(IntScreenWidth, IntScreenHeight, playerPaddle, client)  # User will be either left or right paddle
+            playGame(IntScreenWidth, IntScreenHeight, playerPaddle, client)  # HK: User will be either left or right paddle
             app.quit()
             return
         else:
