@@ -31,5 +31,6 @@ Run the following line to install the required libraries for this project:
 
 Known Bugs
 ==========
-    - There are zero known bugs.
+The only known bug that we have found while playtesting the application is in regards to guaranteeing ball position and score priority. After a certain series of paddle hits the player who started with a higher sync value if one exists can maintain ball position and score priority for longer than intended. This bug temporarily affects the game as the sync values are reinitialized after a rematch is accepted. 
+
 
