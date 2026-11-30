@@ -1,7 +1,7 @@
 # =================================================================================================
 # Contributing Authors:     Chenxiang Jiang (CJ), Holden Kennedy (HK), Omar Ellala (OE)
 # Email Addresses:          cji233@uky.edu, hlke229@uky.edu, Omar.Ellala@uky.edu
-# Date:                     11/26/2026
+# Date:                     11/30/2026
 
 # Purpose:                  Implemented client-server communication for passing player inputs
 #                           in the multiplayer Pong game. Sends paddle positions and movement
