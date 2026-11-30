@@ -333,7 +333,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
             elif ball.rect.colliderect(opponentPaddleObj.rect):
                 # HK: Only count a hit if the ball is moving towards the players paddle.
                 #   If ball is moving right and player = left or vice versa
-                if (playerPaddle == "left" and ball.xVel < 0) or( playerPaddle == "right" and ball.xVel > 0):
+                if (playerPaddle == "left" and ball.xVel > 0) or( playerPaddle == "right" and ball.xVel < 0):
                     bounceSound.play()
                     ball.hitPaddle(opponentPaddleObj.rect.center[1])
                 
