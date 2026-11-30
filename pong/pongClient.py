@@ -368,7 +368,7 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
         sync += 1 
 
         # CJ: Sends periodic paddle and game-state updates to keep both clients synchronized.
-        if sync % 2 == 0: 
+        if sync % 1 == 0: 
             message = {
                 "type": "paddle",
                 "side": playerPaddle,
