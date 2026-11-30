@@ -43,7 +43,7 @@ screenWidth:int = 800
 screenHeight:int = 600
 
 # create TCP server socket and initial server state
-HOST:str = "0.0.0.0" #"127.0.0.1"
+HOST:str = "127.0.0.1" #"127.0.0.1" for local testing
 PORT:int = 5000
 buffers:dict = {}
 server_socket:socket.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

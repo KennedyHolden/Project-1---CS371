@@ -442,23 +442,23 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
     # You may or may not need to call this, depending on how many times you update the label
     errorLabel.update()     
 
-    # Close this window and start the game with the info passed to you from the server
-    app.withdraw()     # Hides the window (we'll kill it later)
-
 
     # Updated to pass the plauer paddle variable. 
     while True:
+        errorLabel.config(text=f"Waiting for another player to join...")
+        errorLabel.update()
         PlayerCountInfo = client.recv(1024).decode()
         NumPlayers:int = int(PlayerCountInfo)
         print(f"NumPlayers: {NumPlayers}")
         # HK: Will cause the game to be played for each pair of people that join.
         if (NumPlayers%2 == 0):
-            
+            # Close this window and start the game with the info passed to you from the server
+            app.withdraw()     # Hides the window (we'll kill it later)
             playGame(IntScreenWidth, IntScreenHeight, playerPaddle, client)  # HK: User will be either left or right paddle
             app.quit()
             return
         else:
-            errorLabel.config(text=f"Waiting for another player to join...")
+            errorLabel.config(text=f"Still waiting...")
             errorLabel.update()
 
 
