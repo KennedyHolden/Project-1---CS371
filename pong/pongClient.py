@@ -31,6 +31,12 @@ BonusSync:int = 5 # HK: A value that is added to sync to help for changing who i
 # This is the main game loop.  For the most part, you will not need to modify this.  The sections
 # where you should add to the code are marked.  Feel free to change any part of this project
 # to suit your needs.
+
+
+# Author: <Who wrote this method>
+# Purpose: <What should this method do>
+# Pre: <What preconditions does this method expect to be true? Ex. This method expects the program to be in X state before being called>
+# Post: <What postconditions are true after this method is called? Ex. This method\changed global variable X to Y>
 def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.socket) -> None:
     
     # Pygame inits
@@ -381,6 +387,12 @@ def playGame(screenWidth:int, screenHeight:int, playerPaddle:str, client:socket.
 # the screen width, height and player paddle (either "left" or "right")
 # If you want to hard code the screen's dimensions into the code, that's fine, but you will need to know
 # which client is which
+
+
+# Author: <Who wrote this method>
+# Purpose: <What should this method do>
+# Pre: <What preconditions does this method expect to be true? Ex. This method expects the program to be in X state before being called>
+# Post: <What postconditions are true after this method is called? Ex. This methodchanged global variable X to Y>
 def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
     # Purpose:      This method is fired when the join button is clicked
     # Arguments:
@@ -431,7 +443,16 @@ def joinServer(ip:str, port:str, errorLabel:tk.Label, app:tk.Tk) -> None:
             errorLabel.config(text=f"Waiting for another player to join...")
             errorLabel.update()
 
+
+
+
+
 # This displays the opening screen, you don't need to edit this (but may if you like)
+
+# Author: <Who wrote this method>
+# Purpose: <What should this method do>
+# Pre: <What preconditions does this method expect to be true? Ex. This method expects the program to be in X state before being called>
+# Post: <What postconditions are true after this method is called? Ex. This method changed global variable X to Y>
 def startScreen():
     app = tk.Tk()
     app.title("Server Info")
