@@ -24,7 +24,7 @@ import queue
 from assets.code.helperCode import *
 
 
-WinningValue:int = 2 # HK: Replaces the magic value. How many points is needed to win. 
+WinningValue:int = 4 # HK: Replaces the magic value. How many points is needed to win. 
 BonusSync:int = 5 # HK: A value that is added to sync to help for changing who is in charge. 
 
 
